@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPulse — मुफ़्त Android ऐप डाउनलोड करें</title>
+  <meta name="description" content="SSC, Railway, NEET, JEE और बोर्ड छात्रों के लिए मुफ़्त ऑफ़लाइन मॉक टेस्ट, फ़ोकस टाइमर, PDF रीडर और रिवीज़न नोट्स ऐप। अपने फ़ोन के सही स्टोर से तुरंत डाउनलोड करें।" />
+  <meta property="og:title" content="StudyPulse — स्मार्ट Android डाउनलोड" />
+  <meta property="og:description" content="5 मिनट का असली एग्ज़ाम मॉक टेस्ट, फ़ोकस टाइमर, PDF रीडर और ग़लतियों की कॉपी — आपके फ़ोन के लिए सही स्टोर से मुफ़्त डाउनलोड करें।" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
+      --primary-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 60px;
+    }
+    .brand {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover { color: var(--primary); }
+    main { padding: 40px 0 64px; }
+    .hero {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .meta-line {
+      font-size: 0.875rem;
+      color: var(--subtle);
+      margin: 0 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.95rem, 5vw, 3.1rem);
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .lead {
+      margin: 0 auto 28px;
+      max-width: 560px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: left;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .detect-text {
+      margin: 0 0 14px;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+    .detect-text strong { color: var(--text); }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:focus-visible, .store-btn:focus-visible, .link-btn:focus-visible {
+      outline: 3px solid #a5b4fc;
+      outline-offset: 2px;
+    }
+    .notice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .notice.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .hidden { display: none !important; }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 22px 0 18px;
+    }
+    .other-heading {
+      margin: 0 0 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+    .store-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .store-btn:hover {
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+    .store-btn-title {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+    .store-btn-sub {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--subtle);
+    }
+    .store-btn-action {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .utility-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 6px 0;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .link-btn.muted { color: var(--muted); }
+    .section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.375rem, 3vw, 1.875rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      margin: 0 0 28px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .feature-num {
+      margin: 0 0 6px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 720px;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    summary {
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details p {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 0.85rem;
+      color: var(--subtle);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; }
+      main { padding: 28px 0 48px; }
+      .action-card { padding: 18px; }
+      .nav-links { gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a href="#top" class="brand">StudyPulse</a>
+      <nav class="nav-links">
+        <a href="#features" class="nav-link">खूबियाँ</a>
+        <a href="#help" class="nav-link">सहायता</a>
+        <a href="https://pyushkushwah531-cpu.github.io/StudyPulse/" class="nav-link">गोपनीयता नीति</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero">
+        <p class="meta-line">SSC · Railway · NEET · JEE · कक्षा 10वीं / 12वीं · MP Exams</p>
+        <h1>अपने फ़ोन से StudyPulse मुफ़्त डाउनलोड करें</h1>
+        <p class="lead">5 मिनट का असली एग्ज़ाम मॉक टेस्ट, फ़ोकस टाइमर, PDF रीडर और ग़लतियों की कॉपी — अब एक ही ऑफ़लाइन-रेडी ऐप में।</p>
+
+        <div class="action-card" id="download-box">
+          <p class="detect-text" id="detect-summary">आपके फ़ोन के अनुसार सबसे आसान स्टोर चुना जा रहा है…</p>
+
+          <a class="btn-primary" id="primary-cta" href="#">
+            <span id="primary-cta-text">Indus Appstore से डाउनलोड करें</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <p class="hidden" id="alt-open-row" style="margin: 10px 0 0; font-size: 0.8125rem; color: var(--subtle); text-align: center;">
+            पहला बटन न खुले? <a id="alt-open-link" href="#" class="link-btn" style="font-size: 0.8125rem;">सीधे स्टोर स्कीम से खोलें</a>
+          </p>
+
+          <div class="notice hidden" id="inapp-notice"></div>
+          <div class="notice hidden" id="fallback-notice"></div>
+
+          <div class="divider"></div>
+          <p class="other-heading" id="other-heading">अन्य आधिकारिक स्टोर विकल्प</p>
+          <div class="store-list" id="store-list"></div>
+
+          <div class="utility-row">
+            <a id="apk-link" href="#" download class="link-btn muted hidden">या सीधे APK डाउनलोड करें (V8.0)</a>
+            <button type="button" id="copy-link-btn" class="link-btn">लिंक कॉपी करें</button>
+          </div>
+          <div class="notice ok hidden" id="copy-toast"></div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <h2>पढ़ाई के लिए हर ज़रूरी सुविधा एक साथ</h2>
+        <p class="section-sub">बिना लॉगिन के तुरंत शुरू करें। पहला प्रैक्टिस टेस्ट सभी छात्रों के लिए बिल्कुल मुफ़्त है।</p>
+        <div class="features-grid">
+          <article class="feature">
+            <p class="feature-num">01. मॉक टेस्ट</p>
+            <h3>5 मिनट का असली एग्ज़ाम मोड</h3>
+            <p>सबमिट करने के बाद ही सही-ग़लत, व्याख्या और स्कोर दिखता है। अनलॉक किए गए टेस्ट बिना इंटरनेट के भी चलते हैं।</p>
+          </article>
+          <article class="feature">
+            <p class="feature-num">02. फ़ोकस और PDF</p>
+            <h3>फ़ोकस टाइमर और पीडीएफ रीडर</h3>
+            <p>ध्यान भटकने से रोकने वाला स्टडी टाइमर, हल्का बैकग्राउंड साउंड और सीधे ऐप के अंदर तेज़ PDF पढ़ने की सुविधा।</p>
+          </article>
+          <article class="feature">
+            <p class="feature-num">03. रिवीज़न</p>
+            <h3>ग़लतियों की कॉपी और नोट्स</h3>
+            <p>टेस्ट में ग़लत हुए सवाल एक टैप में मिस्टेक बुक में सेव करें और बोलकर या लिखकर फ़्लैशकार्ड बनाएँ।</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="help">
+        <h2>अक्सर पूछे जाने वाले सवाल</h2>
+        <div class="faq-list">
+          <details>
+            <summary>बटन दबाने पर स्टोर न खुले तो क्या करें? <span>+</span></summary>
+            <p>यदि आपने Instagram, Facebook या YouTube ऐप के अंदर लिंक खोला है, तो ऊपर दाईं ओर तीन बिंदुओं (⋮) पर टैप करके <strong>Open in Chrome</strong> चुनें। इसके अलावा आप नीचे दिए गए अन्य स्टोर बटन या Direct APK विकल्प से भी इंस्टॉल कर सकते हैं।</p>
+          </details>
+          <details>
+            <summary>क्या StudyPulse पूरी तरह मुफ़्त और सुरक्षित है? <span>+</span></summary>
+            <p>हाँ, यह ऐप सभी छात्रों के लिए मुफ़्त है। इसमें कोई लॉगिन या खाता बनाने की ज़रूरत नहीं पड़ती और आपकी पढ़ाई, नोट्स व टेस्ट स्कोर आपके फ़ोन में ही सुरक्षित रहते हैं।</p>
+          </details>
+          <details>
+            <summary>Samsung या Redmi फ़ोन में कौन सा विकल्प चुनें? <span>+</span></summary>
+            <p>Samsung, Redmi, Poco और Motorola जैसे फ़ोन के लिए <strong>Indus Appstore (PhonePe)</strong> सबसे आसान विकल्प है। ज़रूरत पड़ने पर नीचे दिए गए <strong>Direct APK</strong> लिंक से भी आधिकारिक फ़ाइल डाउनलोड की जा सकती है।</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>StudyPulse V8.0 · हीरा लाल · com.pyush.studypulse</span>
+      <span><a href="https://pyushkushwah531-cpu.github.io/StudyPulse/" class="nav-link">गोपनीयता नीति</a> · <a href="mailto:pyushkushwah531@gmail.com" class="nav-link">pyushkushwah531@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // Store Links Configuration (यहाँ अपने लाइव स्टोर लिंक बदल सकते हैं)
+    // =========================================================================
+    const CONFIG = {
+  "appName": "StudyPulse",
+  "packageName": "com.pyush.studypulse",
+  "versionLabel": "V8.0",
+  "vivoWebUrl": "",
+  "oppoWebUrl": "",
+  "indusWebUrl": "https://www.phonepeappstore.com/apps/education/studypulse/com.pyush.studypulse/?page=details&id=com.pyush.studypulse",
+  "apkUrl": "https://pyushkushwah531-cpu.github.io/app-release.apk",
+  "privacyUrl": "https://pyushkushwah531-cpu.github.io/StudyPulse/",
+  "developerName": "हीरा लाल",
+  "contactEmail": "pyushkushwah531@gmail.com"
+};
+
+    const PKG = encodeURIComponent(CONFIG.packageName || "com.pyush.studypulse");
+    const INDUS_WEB = CONFIG.indusWebUrl || "";
+    const FALLBACK_PARAM = INDUS_WEB ? "S.browser_fallback_url=" + encodeURIComponent(INDUS_WEB) + ";" : "";
+
+    const STORES = {
+      vivo: {
+        name: "Vivo V-Appstore",
+        sub: "Vivo और iQOO फ़ोन में सीधे ऐप पेज खुलता है",
+        cta: "Vivo V-Appstore से डाउनलोड करें",
+        intentUrl: "intent://details?id=" + PKG + "#Intent;scheme=vivoMarket;package=com.vivo.appstore;" + FALLBACK_PARAM + "end;",
+        altSchemeUrl: "intent://details?id=" + PKG + "#Intent;scheme=market;package=com.vivo.appstore;" + FALLBACK_PARAM + "end;",
+        webUrl: CONFIG.vivoWebUrl || INDUS_WEB
+      },
+      oppo: {
+        name: "OPPO App Market",
+        sub: "OPPO, Realme और OnePlus फ़ोन में सीधे ऐप पेज खुलता है",
+        cta: "OPPO App Market से डाउनलोड करें",
+        intentUrl: "intent://details?id=" + PKG + "#Intent;scheme=market;package=com.heytap.market;" + FALLBACK_PARAM + "end;",
+        altSchemeUrl: "intent://oppo/app?id=" + PKG + "#Intent;scheme=oppomall;package=com.heytap.market;" + FALLBACK_PARAM + "end;",
+        webUrl: CONFIG.oppoWebUrl || INDUS_WEB
+      },
+      indus: {
+        name: "Indus Appstore",
+        sub: "PhonePe का भारतीय ऐप स्टोर — सभी Android फ़ोन के लिए",
+        cta: "Indus Appstore से डाउनलोड करें",
+        intentUrl: INDUS_WEB || ("intent://details?id=" + PKG + "#Intent;scheme=market;end;"),
+        altSchemeUrl: "",
+        webUrl: INDUS_WEB
+      }
+    };
+
+    function detectDevice(uaString, modelString) {
+      const text = (uaString + " " + (modelString || "")).toLowerCase();
+      const isAndroid = /android/.test(text);
+      const isMobile = isAndroid || /iphone|ipad|ipod|mobile/.test(text);
+
+      let inApp = "";
+      if (/instagram/.test(text)) inApp = "Instagram";
+      else if (/fban|fbav|fb_iab/.test(text)) inApp = "Facebook";
+      else if (/youtube/.test(text)) inApp = "YouTube";
+      else if (/sharechat/.test(text)) inApp = "ShareChat";
+      else if (/snapchat/.test(text)) inApp = "Snapchat";
+      else if (/; wv\)|webview/.test(text)) inApp = "इन-ऐप ब्राउज़र";
+
+      if (!isAndroid && !isMobile) {
+        return { brand: "कंप्यूटर / डेस्कटॉप", store: "indus", isMobile: false, inApp: "" };
+      }
+      if (/\biqoo\b|\bi\d{4}\b/.test(text)) {
+        return { brand: "iQOO", store: "vivo", isMobile: true, inApp: inApp };
+      }
+      if (/\bvivo\b|\bv\d{4}[a-z]?\b|\bv2\d{3}\b/.test(text)) {
+        return { brand: "Vivo", store: "vivo", isMobile: true, inApp: inApp };
+      }
+      if (/\brealme\b|\brmx\d{4}\b/.test(text)) {
+        return { brand: "Realme", store: "oppo", isMobile: true, inApp: inApp };
+      }
+      if (/\boneplus\b|\bkb20\d{2}\b|\ble21\d{2}\b|\bne22\d{2}\b/.test(text)) {
+        return { brand: "OnePlus", store: "oppo", isMobile: true, inApp: inApp };
+      }
+      if (/\boppo\b|\bcph\d{4}\b|\bpja\d+\b|\bpgx\d+\b|\bpbam\d+\b/.test(text)) {
+        return { brand: "OPPO", store: "oppo", isMobile: true, inApp: inApp };
+      }
+      return { brand: "Android", store: "indus", isMobile: true, inApp: inApp };
+    }
+
+    function getStoreHref(storeKey, useAlt) {
+      const store = STORES[storeKey];
+      const isAndroid = /android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        if (useAlt && store.altSchemeUrl) return store.altSchemeUrl;
+        if (store.intentUrl) return store.intentUrl;
+      }
+      return store.webUrl || "#help";
+    }
+
+    function showMissingLinkNotice(storeKey) {
+      const store = STORES[storeKey];
+      const fallbackEl = document.getElementById("fallback-notice");
+      fallbackEl.textContent = store.name + " का सीधा लिंक अभी इस फ़ोन में सेट नहीं है। कृपया ऊपर ⋮ से 'Open in Chrome' आज़माएँ या Direct APK से डाउनलोड करें।";
+      fallbackEl.classList.remove("hidden");
+    }
+
+    function render(info) {
+      const summaryEl = document.getElementById("detect-summary");
+      const ctaLink = document.getElementById("primary-cta");
+      const ctaText = document.getElementById("primary-cta-text");
+      const altRow = document.getElementById("alt-open-row");
+      const altLink = document.getElementById("alt-open-link");
+      const inAppEl = document.getElementById("inapp-notice");
+      const listEl = document.getElementById("store-list");
+      const apkLink = document.getElementById("apk-link");
+
+      const rec = STORES[info.store];
+      if (!info.isMobile) {
+        summaryEl.innerHTML = "आप कंप्यूटर से देख रहे हैं — मोबाइल पर खोलें या नीचे किसी भी स्टोर को चुनें।";
+      } else if (info.brand === "Android") {
+        summaryEl.innerHTML = "आपका <strong>Android फ़ोन</strong> पहचाना गया — सबसे आसान स्टोर नीचे तैयार है।";
+      } else {
+        summaryEl.innerHTML = "आपका <strong>" + info.brand + " फ़ोन</strong> पहचाना गया — सीधे अपने स्टोर से डाउनलोड करें।";
+      }
+
+      const primaryHref = getStoreHref(info.store, false);
+      ctaText.textContent = rec.cta;
+      ctaLink.setAttribute("href", primaryHref);
+      ctaLink.onclick = primaryHref === "#help" ? function (e) { e.preventDefault(); showMissingLinkNotice(info.store); } : null;
+
+      if (info.isMobile && rec.altSchemeUrl) {
+        altLink.setAttribute("href", getStoreHref(info.store, true));
+        altLink.textContent = rec.name + " को दूसरे तरीके से खोलें";
+        altRow.classList.remove("hidden");
+      } else {
+        altRow.classList.add("hidden");
+      }
+
+      if (info.inApp) {
+        inAppEl.textContent = "आप " + info.inApp + " ऐप के अंदर हैं। अगर बटन से स्टोर न खुले, तो ऊपर तीन बिंदुओं (⋮) से 'Open in Chrome' चुनें।";
+        inAppEl.classList.remove("hidden");
+      } else {
+        inAppEl.classList.add("hidden");
+      }
+
+      listEl.innerHTML = "";
+      ["vivo", "oppo", "indus"].forEach(function (key) {
+        if (key === info.store) return;
+        const s = STORES[key];
+        const href = getStoreHref(key, false);
+        const a = document.createElement("a");
+        a.className = "store-btn";
+        a.setAttribute("href", href);
+        a.innerHTML =
+          '<span><span class="store-btn-title">' + s.name + '</span><span class="store-btn-sub">' + s.sub + '</span></span>' +
+          '<span class="store-btn-action">खोलें →</span>';
+        if (href === "#help") {
+          a.onclick = function (e) { e.preventDefault(); showMissingLinkNotice(key); };
+        }
+        listEl.appendChild(a);
+      });
+
+      if (CONFIG.apkUrl && /\.apk(\?|$)/i.test(CONFIG.apkUrl)) {
+        apkLink.setAttribute("href", CONFIG.apkUrl);
+        apkLink.classList.remove("hidden");
+      } else if (CONFIG.apkUrl) {
+        apkLink.setAttribute("href", CONFIG.apkUrl);
+        apkLink.removeAttribute("download");
+        apkLink.classList.remove("hidden");
+      } else {
+        apkLink.classList.add("hidden");
+      }
+    }
+
+    (function init() {
+      let current = detectDevice(navigator.userAgent, "");
+      render(current);
+
+      const params = new URLSearchParams(location.search);
+      const stay = params.get("stay") === "1";
+      const isAndroid = /android/i.test(navigator.userAgent);
+      const SESSION_KEY = "studypulse_auto_opened_v1";
+      let redirected = false;
+
+      // Back बटन दबाकर लौटने पर दोबारा ऑटो-रीडायरेक्ट नहीं होगा
+      let alreadyAutoOpened = false;
+      try {
+        alreadyAutoOpened = sessionStorage.getItem(SESSION_KEY) === "1";
+      } catch (e) {}
+
+      window.addEventListener("pageshow", function (ev) {
+        if (ev.persisted) {
+          redirected = true;
+          render(current);
+        }
+      });
+
+      function autoOpenStore() {
+        // इन-ऐप ब्राउज़र (Instagram/YouTube/Facebook) या Back-return में ऑटो-रीडायरेक्ट न करें
+        if (redirected || alreadyAutoOpened || stay || !isAndroid || !current.isMobile || current.inApp) return;
+        const href = getStoreHref(current.store, false);
+        if (!href || href === "#help") return;
+
+        redirected = true;
+        try {
+          sessionStorage.setItem(SESSION_KEY, "1");
+        } catch (e) {}
+
+        const summaryEl = document.getElementById("detect-summary");
+        if (summaryEl) {
+          summaryEl.innerHTML = "<strong>" + STORES[current.store].name + "</strong> खुल रहा है — यदि न खुले तो नीचे बटन दबाएँ।";
+        }
+        setTimeout(function () { window.location.href = href; }, 350);
+      }
+
+      let modelWaitDone = false;
+      if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === "function") {
+        navigator.userAgentData.getHighEntropyValues(["model"]).then(function (data) {
+          if (data && data.model) {
+            const refined = detectDevice(navigator.userAgent, data.model);
+            if (refined.store !== current.store || refined.brand !== current.brand || refined.inApp !== current.inApp) {
+              current = refined;
+              render(current);
+            }
+          }
+        }).catch(function () {}).finally(function () {
+          modelWaitDone = true;
+          autoOpenStore();
+        });
+        setTimeout(function () { if (!modelWaitDone) autoOpenStore(); }, 900);
+      } else {
+        autoOpenStore();
+      }
+
+      const copyBtn = document.getElementById("copy-link-btn");
+      const toast = document.getElementById("copy-toast");
+      copyBtn.onclick = function () {
+        const shareUrl = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            toast.textContent = "डाउनलोड लिंक कॉपी हो गया। अब आप इसे WhatsApp या YouTube पर पेस्ट कर सकते हैं।";
+            toast.classList.remove("hidden");
+            setTimeout(function () { toast.classList.add("hidden"); }, 3500);
+          }).catch(function () {
+            toast.textContent = shareUrl;
+            toast.classList.remove("hidden");
+          });
+        } else {
+          toast.textContent = shareUrl;
+          toast.classList.remove("hidden");
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
